@@ -205,3 +205,10 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Project Duality - External Model Repositories
+# These are cloned/forked external repositories that are developed separately
+# with their own git history. See models/README.md for setup instructions.
+models/gpt-j-duality/
+models/gpt-neox/
+models/mesh-transformer-jax/
