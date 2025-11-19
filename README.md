@@ -1,10 +1,44 @@
-# DRAI: Dynamic Resonance AI
+# DRAI V2: Experimental Development
 
-**Internal State for Transformers Through Persistent Attractor Dynamics**
+⚠️ **This is a PRIVATE research repository** ⚠️
+
+**Status:** V2 experimental development for 1B-7B+ models
+
+**Looking for V1?** → [Duality (Public)](https://github.com/HalcyonAIR/Duality)
+
+---
+
+## What is V2?
+
+This repository contains experimental work extending DRAI to larger models (1B-7B+) where **cloud emergence** becomes significant.
+
+**V1 (Production):** 70M-410M models, validated +3.3pp accuracy
+**V2 (Research):** 1B-7B+ models, cloud diagnostics, multi-layer coordination
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0+-red.svg)](https://pytorch.org/)
+
+---
+
+## V2 Development Goals
+
+**Technical improvements over V1:**
+
+1. **Soft Pattern Matching** - Replace argmax with top-k probabilistic matching for fuzzy 7B latent manifolds
+2. **Per-Head Field Injection** - Specialized resonance per attention head (not uniform correction)
+3. **True K/V Augmentation** - Proper attention mechanism integration (not output-space addition)
+4. **Multi-Layer Coordination** - 3-5 layers with hierarchical attractor specialization
+5. **Cloud Diagnostics** - Order parameters, phase transition detection, manifold measurements
+
+**Research questions:**
+
+- Does cloud self-organize at 7B (2048 interaction pathways)?
+- Do attractors specialize by layer (lexical → semantic → task)?
+- Can we measure phase transitions empirically?
+- Do computational signatures match theoretical predictions?
+
+**See:** [`docs/V2_ROADMAP.md`](docs/V2_ROADMAP.md) for full technical plan
 
 ---
 
