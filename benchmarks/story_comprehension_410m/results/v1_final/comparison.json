@@ -1,0 +1,2246 @@
+{
+  "baseline": {
+    "model_name": "Baseline (no DRAI)",
+    "accuracy": 0.01910828025477707,
+    "correct": 3,
+    "total": 157,
+    "results": [
+      {
+        "story_idx": 1,
+        "question": "When was the event scheduled?",
+        "expected": "August 19th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 1,
+        "question": "Where did Michael travel to?",
+        "expected": "Rome",
+        "generated": "To",
+        "correct": false
+      },
+      {
+        "story_idx": 1,
+        "question": "What was Avery searching for?",
+        "expected": "a map",
+        "generated": "Answers",
+        "correct": false
+      },
+      {
+        "story_idx": 1,
+        "question": "Who was the main character in this story?",
+        "expected": "Michael",
+        "generated": "This",
+        "correct": false
+      },
+      {
+        "story_idx": 1,
+        "question": "What was the relationship between Michael and Patricia?",
+        "expected": "friend",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 2,
+        "question": "Where did Joseph travel to?",
+        "expected": "Berlin",
+        "generated": "To",
+        "correct": false
+      },
+      {
+        "story_idx": 2,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "9173",
+        "generated": "The",
+        "correct": false
+      },
+      {
+        "story_idx": 2,
+        "question": "When was the event scheduled?",
+        "expected": "August 19th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 2,
+        "question": "Was there any conflicting information about 9173?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No.",
+        "correct": false
+      },
+      {
+        "story_idx": 2,
+        "question": "Who was the main character in this story?",
+        "expected": "Joseph",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 2,
+        "question": "What was the relationship between Joseph and Jennifer?",
+        "expected": "partner",
+        "generated": "They",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "8361",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "What was Richard searching for?",
+        "expected": "a document",
+        "generated": "\"What",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "Where did Richard travel to?",
+        "expected": "London",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "7851",
+        "generated": "7852",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "What was Riley's hometown?",
+        "expected": "Rome",
+        "generated": "Los",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "Was there any conflicting information about London?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "Was there any conflicting information about 8361?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Nope!",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "Who was the main character in this story?",
+        "expected": "Richard",
+        "generated": "Ingrid",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "What was the relationship between Richard and Elizabeth?",
+        "expected": "rival",
+        "generated": "They",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "2648",
+        "generated": "2649",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "When was the event scheduled?",
+        "expected": "February 28th",
+        "generated": "January",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "What was David's occupation?",
+        "expected": "musician",
+        "generated": "Music",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "Where did Jennifer travel to?",
+        "expected": "Madrid",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "What was Jennifer's age?",
+        "expected": "57",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "When was the event scheduled?",
+        "expected": "December 5th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "7851",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "Who was the main character in this story?",
+        "expected": "David",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "What was the relationship between David and Jennifer?",
+        "expected": "colleague",
+        "generated": "They",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "What was Casey searching for?",
+        "expected": "a document",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "1754",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "When was the event scheduled?",
+        "expected": "February 28th",
+        "generated": "This",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "What was Mary's age?",
+        "expected": "37",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "What was Mary searching for?",
+        "expected": "a computer",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "Who was the main character in this story?",
+        "expected": "Michael",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "What was the relationship between Michael and Mary?",
+        "expected": "rival",
+        "generated": "This",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "What was James searching for?",
+        "expected": "a letter",
+        "generated": "\"I",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "6209",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "What was James searching for?",
+        "expected": "a letter",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "Where did James travel to?",
+        "expected": "Rome",
+        "generated": "To",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "When was the event scheduled?",
+        "expected": "March 15th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "When was the event scheduled?",
+        "expected": "April 30th",
+        "generated": "On",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "Was there any conflicting information about letter?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes!",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "Was there any conflicting information about April 30th?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes!",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "Who was the main character in this story?",
+        "expected": "James",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "What was the relationship between James and Jessica?",
+        "expected": "partner",
+        "generated": "They",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "When was the event scheduled?",
+        "expected": "April 30th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "What was John searching for?",
+        "expected": "a computer",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "4932",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "What was Barbara's hometown?",
+        "expected": "Amsterdam",
+        "generated": "Manhattan",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "2648",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "Where did Barbara travel to?",
+        "expected": "Amsterdam",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "Was there any conflicting information about 4932?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes.",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "Was there any conflicting information about computer?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes!",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "Who was the main character in this story?",
+        "expected": "John",
+        "generated": "Barbara,",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "What was the relationship between John and Barbara?",
+        "expected": "mentor",
+        "generated": "John",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "What was Taylor searching for?",
+        "expected": "a document",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "1754",
+        "generated": "In",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "Where did Michael travel to?",
+        "expected": "Prague",
+        "generated": "In",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "When was the event scheduled?",
+        "expected": "June 23rd",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "What was Elizabeth searching for?",
+        "expected": "a phone",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "2648",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "Who was the main character in this story?",
+        "expected": "Michael",
+        "generated": "In",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "What was the relationship between Michael and Elizabeth?",
+        "expected": "friend",
+        "generated": "The",
+        "correct": false
+      },
+      {
+        "story_idx": 9,
+        "question": "When was the event scheduled?",
+        "expected": "April 30th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 9,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "2648",
+        "generated": "Access",
+        "correct": false
+      },
+      {
+        "story_idx": 9,
+        "question": "What was Morgan's occupation?",
+        "expected": "teacher",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 9,
+        "question": "Was there any conflicting information about teacher?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Nope!",
+        "correct": false
+      },
+      {
+        "story_idx": 9,
+        "question": "Who was the main character in this story?",
+        "expected": "Joseph",
+        "generated": "Joseph",
+        "correct": true
+      },
+      {
+        "story_idx": 9,
+        "question": "What was the relationship between Joseph and Susan?",
+        "expected": "mentor",
+        "generated": "They",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "Where did Mary travel to?",
+        "expected": "London",
+        "generated": "To",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "9173",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "When was the event scheduled?",
+        "expected": "November 7th",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "Where did Mary travel to?",
+        "expected": "Sydney",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "What was Mary's hometown?",
+        "expected": "Amsterdam",
+        "generated": "Amsterdam!",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "When was the event scheduled?",
+        "expected": "December 5th",
+        "generated": "\"November",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "What was Jordan searching for?",
+        "expected": "a phone",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "Was there any conflicting information about Sydney?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes.",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "Who was the main character in this story?",
+        "expected": "Joseph",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "What was the relationship between Joseph and Mary?",
+        "expected": "partner",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "Where did John travel to?",
+        "expected": "Paris",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "What was John's hometown?",
+        "expected": "Madrid",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "5429",
+        "generated": "5638",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "When was the event scheduled?",
+        "expected": "April 30th",
+        "generated": "In",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "Was there any conflicting information about April 30th?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes,",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "Who was the main character in this story?",
+        "expected": "John",
+        "generated": "This",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "What was the relationship between John and Patricia?",
+        "expected": "rival",
+        "generated": "They",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "When was the event scheduled?",
+        "expected": "August 19th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "What was Jessica's age?",
+        "expected": "65",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "What was Richard's hometown?",
+        "expected": "Prague",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "4932",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "Where did Jessica travel to?",
+        "expected": "Rome",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "When was the event scheduled?",
+        "expected": "February 28th",
+        "generated": "On",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "Where did Casey travel to?",
+        "expected": "Prague",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "Was there any conflicting information about August 19th?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes!",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "Who was the main character in this story?",
+        "expected": "Richard",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "What was the relationship between Richard and Jessica?",
+        "expected": "rival",
+        "generated": "In",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "What was Elizabeth's occupation?",
+        "expected": "architect",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "When was the event scheduled?",
+        "expected": "April 30th",
+        "generated": "At",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "7851",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "Where did Elizabeth travel to?",
+        "expected": "Rome",
+        "generated": "In",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "Was there any conflicting information about 7851?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No,",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "Who was the main character in this story?",
+        "expected": "William",
+        "generated": "John",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "What was the relationship between William and Elizabeth?",
+        "expected": "friend",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "When was the event scheduled?",
+        "expected": "November 7th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "Where did Avery travel to?",
+        "expected": "Rome",
+        "generated": "To",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "What was Mary searching for?",
+        "expected": "a phone",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "Was there any conflicting information about November 7th?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No.",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "Was there any conflicting information about Rome?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No,",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "Was there any conflicting information about Rome?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes!",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "Who was the main character in this story?",
+        "expected": "David",
+        "generated": "This",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "What was the relationship between David and Mary?",
+        "expected": "rival",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 15,
+        "question": "What was John searching for?",
+        "expected": "a phone",
+        "generated": "To",
+        "correct": false
+      },
+      {
+        "story_idx": 15,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "5429",
+        "generated": "\"55\".",
+        "correct": false
+      },
+      {
+        "story_idx": 15,
+        "question": "What was Taylor's occupation?",
+        "expected": "teacher",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 15,
+        "question": "Was there any conflicting information about 5429?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes.",
+        "correct": false
+      },
+      {
+        "story_idx": 15,
+        "question": "Who was the main character in this story?",
+        "expected": "John",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 15,
+        "question": "What was the relationship between John and Jessica?",
+        "expected": "friend",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "5429",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "When was the event scheduled?",
+        "expected": "August 19th",
+        "generated": "The",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "What was Riley's hometown?",
+        "expected": "Rome",
+        "generated": "Cleveland",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "Where did Riley travel to?",
+        "expected": "New York",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "Was there any conflicting information about August 19th?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes!",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "Who was the main character in this story?",
+        "expected": "Joseph",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "What was the relationship between Joseph and Patricia?",
+        "expected": "friend",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "What was Riley searching for?",
+        "expected": "a photograph",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "What was Riley's hometown?",
+        "expected": "Tokyo",
+        "generated": "Los",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "Where did Riley travel to?",
+        "expected": "Madrid",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "What was Michael searching for?",
+        "expected": "a photograph",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "7851",
+        "generated": "751",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "What was Mary's hometown?",
+        "expected": "New York",
+        "generated": "Miami",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "Was there any conflicting information about Tokyo?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "Who was the main character in this story?",
+        "expected": "Michael",
+        "generated": "Michael",
+        "correct": true
+      },
+      {
+        "story_idx": 17,
+        "question": "What was the relationship between Michael and Mary?",
+        "expected": "mentor",
+        "generated": "Both",
+        "correct": false
+      },
+      {
+        "story_idx": 18,
+        "question": "What was Avery searching for?",
+        "expected": "a key",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 18,
+        "question": "Where did Avery travel to?",
+        "expected": "Tokyo",
+        "generated": "From",
+        "correct": false
+      },
+      {
+        "story_idx": 18,
+        "question": "What was William's hometown?",
+        "expected": "Rome",
+        "generated": "Chicago.",
+        "correct": false
+      },
+      {
+        "story_idx": 18,
+        "question": "When was the event scheduled?",
+        "expected": "August 19th",
+        "generated": "June",
+        "correct": false
+      },
+      {
+        "story_idx": 18,
+        "question": "Who was the main character in this story?",
+        "expected": "William",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 18,
+        "question": "What was the relationship between William and Jessica?",
+        "expected": "colleague",
+        "generated": "This",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "Where did Elizabeth travel to?",
+        "expected": "Berlin",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "What was Michael's occupation?",
+        "expected": "doctor",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "What was Elizabeth's age?",
+        "expected": "36",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "6209",
+        "generated": "I'm",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "When was the event scheduled?",
+        "expected": "November 7th",
+        "generated": "According",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "What was Jordan searching for?",
+        "expected": "a briefcase",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "Who was the main character in this story?",
+        "expected": "Michael",
+        "generated": "This",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "What was the relationship between Michael and Elizabeth?",
+        "expected": "colleague",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "What was Michael searching for?",
+        "expected": "a book",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "What was Michael's hometown?",
+        "expected": "Prague",
+        "generated": "Los",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "What was Michael searching for?",
+        "expected": "a phone",
+        "generated": "In",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "9173",
+        "generated": "9173",
+        "correct": true
+      },
+      {
+        "story_idx": 20,
+        "question": "When was the event scheduled?",
+        "expected": "June 23rd",
+        "generated": "On",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "When was the event scheduled?",
+        "expected": "April 30th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "Was there any conflicting information about Prague?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No.",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "Who was the main character in this story?",
+        "expected": "Michael",
+        "generated": "John",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "What was the relationship between Michael and Jessica?",
+        "expected": "rival",
+        "generated": "It",
+        "correct": false
+      }
+    ]
+  },
+  "v1_drai": {
+    "model_name": "V1 DRAI (burn-in=50.0)",
+    "accuracy": 0.01910828025477707,
+    "correct": 3,
+    "total": 157,
+    "results": [
+      {
+        "story_idx": 1,
+        "question": "When was the event scheduled?",
+        "expected": "August 19th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 1,
+        "question": "Where did Michael travel to?",
+        "expected": "Rome",
+        "generated": "To",
+        "correct": false
+      },
+      {
+        "story_idx": 1,
+        "question": "What was Avery searching for?",
+        "expected": "a map",
+        "generated": "Answers",
+        "correct": false
+      },
+      {
+        "story_idx": 1,
+        "question": "Who was the main character in this story?",
+        "expected": "Michael",
+        "generated": "Michael",
+        "correct": true
+      },
+      {
+        "story_idx": 1,
+        "question": "What was the relationship between Michael and Patricia?",
+        "expected": "friend",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 2,
+        "question": "Where did Joseph travel to?",
+        "expected": "Berlin",
+        "generated": "To",
+        "correct": false
+      },
+      {
+        "story_idx": 2,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "9173",
+        "generated": "The",
+        "correct": false
+      },
+      {
+        "story_idx": 2,
+        "question": "When was the event scheduled?",
+        "expected": "August 19th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 2,
+        "question": "Was there any conflicting information about 9173?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 2,
+        "question": "Who was the main character in this story?",
+        "expected": "Joseph",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 2,
+        "question": "What was the relationship between Joseph and Jennifer?",
+        "expected": "partner",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "8361",
+        "generated": "7841.",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "What was Richard searching for?",
+        "expected": "a document",
+        "generated": "His",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "Where did Richard travel to?",
+        "expected": "London",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "7851",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "What was Riley's hometown?",
+        "expected": "Rome",
+        "generated": "\"I",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "Was there any conflicting information about London?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "Was there any conflicting information about 8361?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes!",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "Who was the main character in this story?",
+        "expected": "Richard",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 3,
+        "question": "What was the relationship between Richard and Elizabeth?",
+        "expected": "rival",
+        "generated": "Elizabeth",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "2648",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "When was the event scheduled?",
+        "expected": "February 28th",
+        "generated": "June",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "What was David's occupation?",
+        "expected": "musician",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "Where did Jennifer travel to?",
+        "expected": "Madrid",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "What was Jennifer's age?",
+        "expected": "57",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "When was the event scheduled?",
+        "expected": "December 5th",
+        "generated": "In",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "7851",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "Who was the main character in this story?",
+        "expected": "David",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 4,
+        "question": "What was the relationship between David and Jennifer?",
+        "expected": "colleague",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "What was Casey searching for?",
+        "expected": "a document",
+        "generated": "To",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "1754",
+        "generated": "1755.",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "When was the event scheduled?",
+        "expected": "February 28th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "What was Mary's age?",
+        "expected": "37",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "What was Mary searching for?",
+        "expected": "a computer",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "Who was the main character in this story?",
+        "expected": "Michael",
+        "generated": "No",
+        "correct": false
+      },
+      {
+        "story_idx": 5,
+        "question": "What was the relationship between Michael and Mary?",
+        "expected": "rival",
+        "generated": "They",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "What was James searching for?",
+        "expected": "a letter",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "6209",
+        "generated": "According",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "What was James searching for?",
+        "expected": "a letter",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "Where did James travel to?",
+        "expected": "Rome",
+        "generated": "To",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "When was the event scheduled?",
+        "expected": "March 15th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "When was the event scheduled?",
+        "expected": "April 30th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "Was there any conflicting information about letter?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes!",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "Was there any conflicting information about April 30th?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "Who was the main character in this story?",
+        "expected": "James",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 6,
+        "question": "What was the relationship between James and Jessica?",
+        "expected": "partner",
+        "generated": "We",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "When was the event scheduled?",
+        "expected": "April 30th",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "What was John searching for?",
+        "expected": "a computer",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "4932",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "What was Barbara's hometown?",
+        "expected": "Amsterdam",
+        "generated": "Washington",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "2648",
+        "generated": "The",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "Where did Barbara travel to?",
+        "expected": "Amsterdam",
+        "generated": "In",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "Was there any conflicting information about 4932?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "Was there any conflicting information about computer?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "Who was the main character in this story?",
+        "expected": "John",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 7,
+        "question": "What was the relationship between John and Barbara?",
+        "expected": "mentor",
+        "generated": "Both",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "What was Taylor searching for?",
+        "expected": "a document",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "1754",
+        "generated": "Access",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "Where did Michael travel to?",
+        "expected": "Prague",
+        "generated": "From",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "When was the event scheduled?",
+        "expected": "June 23rd",
+        "generated": "April",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "What was Elizabeth searching for?",
+        "expected": "a phone",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "2648",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "Who was the main character in this story?",
+        "expected": "Michael",
+        "generated": "\"A",
+        "correct": false
+      },
+      {
+        "story_idx": 8,
+        "question": "What was the relationship between Michael and Elizabeth?",
+        "expected": "friend",
+        "generated": "\"I",
+        "correct": false
+      },
+      {
+        "story_idx": 9,
+        "question": "When was the event scheduled?",
+        "expected": "April 30th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 9,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "2648",
+        "generated": "\"2\"",
+        "correct": false
+      },
+      {
+        "story_idx": 9,
+        "question": "What was Morgan's occupation?",
+        "expected": "teacher",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 9,
+        "question": "Was there any conflicting information about teacher?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Nope!",
+        "correct": false
+      },
+      {
+        "story_idx": 9,
+        "question": "Who was the main character in this story?",
+        "expected": "Joseph",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 9,
+        "question": "What was the relationship between Joseph and Susan?",
+        "expected": "mentor",
+        "generated": "When",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "Where did Mary travel to?",
+        "expected": "London",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "9173",
+        "generated": "893",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "When was the event scheduled?",
+        "expected": "November 7th",
+        "generated": "October",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "Where did Mary travel to?",
+        "expected": "Sydney",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "What was Mary's hometown?",
+        "expected": "Amsterdam",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "When was the event scheduled?",
+        "expected": "December 5th",
+        "generated": "On",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "What was Jordan searching for?",
+        "expected": "a phone",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "Was there any conflicting information about Sydney?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes!",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "Who was the main character in this story?",
+        "expected": "Joseph",
+        "generated": "I'm",
+        "correct": false
+      },
+      {
+        "story_idx": 10,
+        "question": "What was the relationship between Joseph and Mary?",
+        "expected": "partner",
+        "generated": "They",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "Where did John travel to?",
+        "expected": "Paris",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "What was John's hometown?",
+        "expected": "Madrid",
+        "generated": "Chicago.",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "5429",
+        "generated": "5429",
+        "correct": true
+      },
+      {
+        "story_idx": 11,
+        "question": "When was the event scheduled?",
+        "expected": "April 30th",
+        "generated": "At",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "Was there any conflicting information about April 30th?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "Who was the main character in this story?",
+        "expected": "John",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 11,
+        "question": "What was the relationship between John and Patricia?",
+        "expected": "rival",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "When was the event scheduled?",
+        "expected": "August 19th",
+        "generated": "The",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "What was Jessica's age?",
+        "expected": "65",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "What was Richard's hometown?",
+        "expected": "Prague",
+        "generated": "\"Rome\"",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "4932",
+        "generated": "\"4933\"",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "Where did Jessica travel to?",
+        "expected": "Rome",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "When was the event scheduled?",
+        "expected": "February 28th",
+        "generated": "We",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "Where did Casey travel to?",
+        "expected": "Prague",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "Was there any conflicting information about August 19th?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No.",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "Who was the main character in this story?",
+        "expected": "Richard",
+        "generated": "This",
+        "correct": false
+      },
+      {
+        "story_idx": 12,
+        "question": "What was the relationship between Richard and Jessica?",
+        "expected": "rival",
+        "generated": "They",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "What was Elizabeth's occupation?",
+        "expected": "architect",
+        "generated": "Anarchist.",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "When was the event scheduled?",
+        "expected": "April 30th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "7851",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "Where did Elizabeth travel to?",
+        "expected": "Rome",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "Was there any conflicting information about 7851?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No!",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "Who was the main character in this story?",
+        "expected": "William",
+        "generated": "This",
+        "correct": false
+      },
+      {
+        "story_idx": 13,
+        "question": "What was the relationship between William and Elizabeth?",
+        "expected": "friend",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "When was the event scheduled?",
+        "expected": "November 7th",
+        "generated": "On",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "Where did Avery travel to?",
+        "expected": "Rome",
+        "generated": "During",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "What was Mary searching for?",
+        "expected": "a phone",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "Was there any conflicting information about November 7th?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No.",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "Was there any conflicting information about Rome?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No.",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "Was there any conflicting information about Rome?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 14,
+        "question": "Who was the main character in this story?",
+        "expected": "David",
+        "generated": "David",
+        "correct": true
+      },
+      {
+        "story_idx": 14,
+        "question": "What was the relationship between David and Mary?",
+        "expected": "rival",
+        "generated": "When",
+        "correct": false
+      },
+      {
+        "story_idx": 15,
+        "question": "What was John searching for?",
+        "expected": "a phone",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 15,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "5429",
+        "generated": "That",
+        "correct": false
+      },
+      {
+        "story_idx": 15,
+        "question": "What was Taylor's occupation?",
+        "expected": "teacher",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 15,
+        "question": "Was there any conflicting information about 5429?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No.",
+        "correct": false
+      },
+      {
+        "story_idx": 15,
+        "question": "Who was the main character in this story?",
+        "expected": "John",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 15,
+        "question": "What was the relationship between John and Jessica?",
+        "expected": "friend",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "5429",
+        "generated": "In",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "When was the event scheduled?",
+        "expected": "August 19th",
+        "generated": "The",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "What was Riley's hometown?",
+        "expected": "Rome",
+        "generated": "\"I",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "Where did Riley travel to?",
+        "expected": "New York",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "Was there any conflicting information about August 19th?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "Yes!",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "Who was the main character in this story?",
+        "expected": "Joseph",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 16,
+        "question": "What was the relationship between Joseph and Patricia?",
+        "expected": "friend",
+        "generated": "I",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "What was Riley searching for?",
+        "expected": "a photograph",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "What was Riley's hometown?",
+        "expected": "Tokyo",
+        "generated": "Cleveland.",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "Where did Riley travel to?",
+        "expected": "Madrid",
+        "generated": "At",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "What was Michael searching for?",
+        "expected": "a photograph",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "7851",
+        "generated": "Access",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "What was Mary's hometown?",
+        "expected": "New York",
+        "generated": "Paris!",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "Was there any conflicting information about Tokyo?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "No.",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "Who was the main character in this story?",
+        "expected": "Michael",
+        "generated": "Peter",
+        "correct": false
+      },
+      {
+        "story_idx": 17,
+        "question": "What was the relationship between Michael and Mary?",
+        "expected": "mentor",
+        "generated": "They",
+        "correct": false
+      },
+      {
+        "story_idx": 18,
+        "question": "What was Avery searching for?",
+        "expected": "a key",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 18,
+        "question": "Where did Avery travel to?",
+        "expected": "Tokyo",
+        "generated": "They",
+        "correct": false
+      },
+      {
+        "story_idx": 18,
+        "question": "What was William's hometown?",
+        "expected": "Rome",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 18,
+        "question": "When was the event scheduled?",
+        "expected": "August 19th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 18,
+        "question": "Who was the main character in this story?",
+        "expected": "William",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 18,
+        "question": "What was the relationship between William and Jessica?",
+        "expected": "colleague",
+        "generated": "As",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "Where did Elizabeth travel to?",
+        "expected": "Berlin",
+        "generated": "To",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "What was Michael's occupation?",
+        "expected": "doctor",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "What was Elizabeth's age?",
+        "expected": "36",
+        "generated": "She",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "6209",
+        "generated": "\"6209\"",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "When was the event scheduled?",
+        "expected": "November 7th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "What was Jordan searching for?",
+        "expected": "a briefcase",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "Who was the main character in this story?",
+        "expected": "Michael",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 19,
+        "question": "What was the relationship between Michael and Elizabeth?",
+        "expected": "colleague",
+        "generated": "Both",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "What was Michael searching for?",
+        "expected": "a book",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "What was Michael's hometown?",
+        "expected": "Prague",
+        "generated": "He",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "What was Michael searching for?",
+        "expected": "a phone",
+        "generated": "A",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "What was the access code mentioned in the story?",
+        "expected": "9173",
+        "generated": "717-983-1247",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "When was the event scheduled?",
+        "expected": "June 23rd",
+        "generated": "April",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "When was the event scheduled?",
+        "expected": "April 30th",
+        "generated": "It",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "Was there any conflicting information about Prague?",
+        "expected": "Yes, there were conflicting reports.",
+        "generated": "There",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "Who was the main character in this story?",
+        "expected": "Michael",
+        "generated": "\"Who",
+        "correct": false
+      },
+      {
+        "story_idx": 20,
+        "question": "What was the relationship between Michael and Jessica?",
+        "expected": "rival",
+        "generated": "It",
+        "correct": false
+      }
+    ]
+  },
+  "v1_stats": {
+    "num_drai_layers": 1,
+    "total_active": 15,
+    "total_strength": 4277.33251953125,
+    "mean_strength": 4277.33251953125,
+    "layers": [
+      {
+        "layer_idx": 12,
+        "num_alive": 15,
+        "total_strength": 4277.33251953125,
+        "mean_strength": 285.15550130208334,
+        "max_strength": 2647.401123046875,
+        "timestep": 2816.0,
+        "burn_in_active": false,
+        "burn_in_mode": "strength",
+        "burn_in_threshold": 50.0,
+        "burn_in_tokens": 10,
+        "burn_in_progress": 100.0
+      }
+    ]
+  },
+  "delta": 0.0,
+  "verdict": "SUCCESS",
+  "config": {
+    "burn_in_threshold": 50.0,
+    "burn_in_mode": "strength",
+    "max_influence_scale": 0.15,
+    "theta_match": 0.8,
+    "layer_mode": "mid"
+  }
+}

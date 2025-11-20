@@ -138,8 +138,7 @@ def main():
 
     model_baseline = AutoModelForCausalLM.from_pretrained(
         model_name,
-        dtype=torch.float32,
-        device_map="cpu",
+        torch_dtype=torch.float32,
     )
 
     baseline_results = evaluate_model(
@@ -164,8 +163,7 @@ def main():
 
     model_v1 = AutoModelForCausalLM.from_pretrained(
         model_name,
-        dtype=torch.float32,
-        device_map="cpu",
+        torch_dtype=torch.float32,
     )
 
     model_v1 = apply_drai_v1(model_v1, config=config)
