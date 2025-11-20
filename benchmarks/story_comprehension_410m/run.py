@@ -26,6 +26,7 @@ sys.path.insert(0, str(project_root))
 
 import torch
 import json
+import re
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
 # Local story generator
@@ -67,15 +68,42 @@ def evaluate_model(model, tokenizer, stories, model_name="Model"):
                 pad_token_id=tokenizer.pad_token_id,
             )
 
-            # Decode
+            # Extract generated text
             generated = tokenizer.decode(
                 outputs[0][inputs["input_ids"].shape[1]:],
                 skip_special_tokens=True
-            )
-            generated = generated.strip().split()[0] if generated.strip() else ""
+            ).strip()
 
-            # Check correctness
-            correct = generated.lower() == question['answer'].lower()
+            # Expected answer
+            expected = question["answer"].lower()
+            generated_lower = generated.lower()
+
+            # Robust correctness check:
+            #  ✓ exact match
+            #  ✓ substring match
+            #  ✓ punctuation-insensitive
+            #  ✓ handles multi-word answers (e.g., "New York")
+            #  ✓ tolerant of model preamble (e.g., "The answer is red")
+            correct = False
+
+            # 1. Direct substring
+            if expected in generated_lower:
+                correct = True
+
+            # 2. Strip punctuation and check again
+            clean_expected = re.sub(r"[^a-z0-9 ]+", "", expected)
+            clean_generated = re.sub(r"[^a-z0-9 ]+", "", generated_lower)
+
+            if not correct and clean_expected in clean_generated:
+                correct = True
+
+            # 3. Token-level fallback
+            if not correct:
+                gen_tokens = clean_generated.split()
+                exp_tokens = clean_expected.split()
+                # All expected tokens must appear in generated
+                if all(tok in gen_tokens for tok in exp_tokens):
+                    correct = True
             results.append({
                 "story_idx": i,
                 "question": question['question'],
