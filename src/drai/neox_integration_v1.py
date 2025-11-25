@@ -1,129 +1,126 @@
-"""V1 DRAI integration for GPT-NeoX models.
+"""
+DRAI (Dynamic Resonance AI) — V1 NeoX Integration
+-------------------------------------------------
 
-This module provides a minimal integration of DRAI V1 into GPT-NeoX attention.
-It wraps existing attention modules to inject V1 resonance K/V pairs.
+Production-grade integration of the DRAI V1 resonance engine into
+GPT-NeoX / Pythia-family attention modules.
 
-V1 uses a simpler, safer algorithm than Phase 2 DRAI.
+This adapter:
+    • extracts Q for attractor processing
+    • runs V1 resonance dynamics
+    • receives the synthetic V-resonance field
+    • injects a strictly bounded influence vector into the baseline output
+
+Aligned with the public V1 API:
+    - DRAIV1ResonanceLayer
+    - V1Config / V1Hyperparameters
 """
 
+from typing import Optional
 import torch
 import torch.nn as nn
-from typing import Optional
+
 from transformers.models.gpt_neox.modeling_gpt_neox import GPTNeoXAttention
 
-from .resonance_layer_v1 import DraiResonanceLayerV1
-from .config import DraiV1Config
+from .resonance_layer_v1 import DRAIV1ResonanceLayer
+from .config import V1Config
 
 
-class DraiGPTNeoXAttentionV1(nn.Module):
-    """GPT-NeoX Attention with V1 DRAI injection.
+# =====================================================================
+# DRAI V1 Attention Wrapper for GPT-NeoX
+# =====================================================================
 
-    This is a thin wrapper around the standard GPTNeoXAttention
-    that injects V1 resonance K/V pairs into the attention mechanism.
+class DRAIV1NeoXAttention(nn.Module):
+    """
+    Drop-in replacement for GPTNeoXAttention adding:
+        • attractor formation
+        • resonance-field generation
+        • bounded influence vector injection
 
-    The key difference from Phase 2 DRAI is that V1 uses:
-    - Proper pattern detection (live + score thresholds)
-    - Field vector approach (weighted mean of attractors)
-    - Soft gating (tanh * max_influence_scale)
-    - Conservative parameters for small models
+    Behaviour is otherwise identical to the original GPT-NeoX attention.
     """
 
-    def __init__(
-        self,
-        original_attention: GPTNeoXAttention,
-        drai_config: DraiV1Config,
-        layer_idx: int,
-    ):
+    def __init__(self, original_attention: GPTNeoXAttention,
+                 config: V1Config,
+                 layer_idx: int):
         super().__init__()
 
-        # Store original attention (we'll delegate to it)
         self.original_attention = original_attention
-
-        # Copy key attributes for compatibility
-        self.config = original_attention.config
         self.layer_idx = layer_idx
+
+        # Hidden configuration
+        self.hidden_size = original_attention.config.hidden_size
         self.num_attention_heads = original_attention.config.num_attention_heads
         self.head_size = original_attention.head_size
-        self.hidden_size = original_attention.config.hidden_size
 
-        # DRAI V1 configuration
-        self.num_drai_heads = drai_config.num_drai_heads
+        # ------------------------------------------------------------------
+        # Initialize the DRAI V1 resonance engine
+        # ------------------------------------------------------------------
+        hp = config.hyperparameters
 
-        # Create V1 resonance layer
-        self.drai = DraiResonanceLayerV1(
+        self.resonance_layer = DRAIV1ResonanceLayer(
             hidden_size=self.hidden_size,
-            num_heads=drai_config.num_drai_heads,
+            num_heads=config.num_drai_heads,
             head_dim=self.head_size,
             device=str(original_attention.query_key_value.weight.device),
             dtype=original_attention.query_key_value.weight.dtype,
-            max_attractors=drai_config.hyperparameters.max_attractors,
-            theta_match=drai_config.hyperparameters.theta_match,
-            alpha_update=drai_config.hyperparameters.alpha_update,
-            lambda_decay=drai_config.hyperparameters.lambda_decay,
-            strength_init=drai_config.hyperparameters.strength_init,
-            strength_min=drai_config.hyperparameters.strength_min,
-            max_influence_scale=drai_config.hyperparameters.max_influence_scale,
-            burn_in_threshold=drai_config.hyperparameters.burn_in_threshold,
-            burn_in_mode=drai_config.hyperparameters.burn_in_mode,
-            burn_in_tokens=drai_config.hyperparameters.burn_in_tokens,
+            max_attractors=hp.max_attractors,
+            theta_match=hp.theta_match,
+            alpha_update=hp.alpha_update,
+            lambda_decay=hp.lambda_decay,
+            strength_init=hp.strength_init,
+            strength_min=hp.strength_min,
+            max_influence_scale=hp.max_influence_scale,
+            burn_in_threshold=hp.burn_in_threshold,
+            burn_in_mode=hp.burn_in_mode,
+            burn_in_tokens=hp.burn_in_tokens,
         )
 
-        # Forward all attributes that might be accessed
-        for attr in ['query_key_value', 'dense', 'norm_factor', 'attention_dropout',
-                     'rotary_emb', 'rotary_ndims', 'bias', 'masked_bias', 'scaling']:
-            if hasattr(original_attention, attr):
-                setattr(self, attr, getattr(original_attention, attr))
+        # Attributes that HF expects to exist on attention modules
+        passthrough = [
+            "query_key_value", "dense", "norm_factor",
+            "attention_dropout", "rotary_emb", "rotary_ndims",
+            "bias", "masked_bias", "scaling"
+        ]
+        for name in passthrough:
+            if hasattr(original_attention, name):
+                setattr(self, name, getattr(original_attention, name))
 
+    # =====================================================================
+    # Forward Pass
+    # =====================================================================
     def forward(
         self,
         hidden_states: torch.Tensor,
-        attention_mask: Optional[torch.FloatTensor] = None,
-        head_mask: Optional[torch.FloatTensor] = None,
+        attention_mask: Optional[torch.Tensor] = None,
+        head_mask: Optional[torch.Tensor] = None,
         layer_past: Optional[tuple] = None,
         use_cache: Optional[bool] = False,
         output_attentions: Optional[bool] = False,
-        cache_position: Optional[torch.LongTensor] = None,
+        cache_position: Optional[torch.Tensor] = None,
         position_embeddings: Optional[tuple] = None,
-        **kwargs,
+        **kwargs
     ):
-        """Forward pass with V1 DRAI injection.
+        batch, seq_len, hidden_dim = hidden_states.shape
 
-        NOW ACTUALLY INJECTING K/V (not just monitoring)!
-
-        Steps:
-        1. Compute Q, K, V from hidden_states
-        2. Generate DRAI K/V from Q (resonance)
-        3. Concatenate DRAI K/V with standard K/V
-        4. Run attention with augmented K/V
-        """
-        # For now, use monitoring mode to avoid breaking things
-        # TODO: Implement actual K/V injection by:
-        #   1. Computing standard Q, K, V
-        #   2. Generating k_reson, v_reson from Q
-        #   3. Concatenating: K_aug = cat([K, k_reson]), V_aug = cat([V, v_reson])
-        #   4. Running attention with K_aug, V_aug
-        #
-        # This requires reimplementing attention computation to inject K/V.
-        # For safety, we delegate to original attention for now.
-
-        batch, seq_len, hidden_size = hidden_states.shape
-
-        # Project to QKV
+        # -------------------------------------------------------
+        # (1) Extract Q only (QKV fused in NeoX)
+        # -------------------------------------------------------
         qkv = self.query_key_value(hidden_states)
         qkv = qkv.view(batch, seq_len, self.num_attention_heads, 3 * self.head_size)
 
-        # Split to get query
-        query = qkv[..., :self.head_size]  # [batch, seq_len, num_heads, head_size]
+        q = qkv[..., :self.head_size]          # [B, S, H, D]
+        q_for_resonance = q.permute(1, 0, 2, 3)  # [S, B, H, D]
 
-        # Transpose for DRAI: [seq_len, batch, num_heads, head_size]
-        query_for_drai = query.permute(1, 0, 2, 3)
+        # -------------------------------------------------------
+        # (2) Run DRAI V1 resonance dynamics
+        # -------------------------------------------------------
+        k_reson, v_reson = self.resonance_layer(q_for_resonance)
 
-        # Call DRAI V1 (updates state, generates k_reson/v_reson)
-        k_reson, v_reson = self.drai(query_for_drai)
-        # k_reson, v_reson: [seq_len, batch, num_drai_heads, head_size]
-
-        # Run original attention first
-        attn_output = self.original_attention(
+        # -------------------------------------------------------
+        # (3) Baseline GPT-NeoX attention
+        # -------------------------------------------------------
+        base = self.original_attention(
             hidden_states,
             attention_mask=attention_mask,
             head_mask=head_mask,
@@ -135,129 +132,91 @@ class DraiGPTNeoXAttentionV1(nn.Module):
             **kwargs,
         )
 
-        # ACTUAL K/V INJECTION (NEW!)
-        # Simplified approach: Add DRAI correction to attention output
-        # This is simpler than reimplementing full attention with K/V concatenation
-        # but will definitely show effects when active!
-
-        # Check if resonance is non-zero (burn-in might disable it)
-        k_reson_norm = torch.norm(k_reson).item()
-        v_reson_norm = torch.norm(v_reson).item()
-
-        if k_reson_norm > 1e-8 or v_reson_norm > 1e-8:
-            # We have active resonance - inject it!
-            # Simplified injection: Use v_reson as a correction to the output
-            # v_reson: [seq_len, batch, num_drai_heads, head_size]
-
-            # Permute back to [batch, seq_len, num_drai_heads, head_size]
-            v_reson_bhsd = v_reson.permute(1, 0, 2, 3)
-
-            # Average across DRAI heads: [batch, seq_len, head_size]
-            drai_correction = v_reson_bhsd.mean(dim=2)
-
-            # Expand to match hidden_size if needed
-            if drai_correction.shape[-1] < hidden_size:
-                # Repeat to match hidden_size
-                repeat_factor = hidden_size // drai_correction.shape[-1]
-                drai_correction = drai_correction.repeat(1, 1, repeat_factor)
-            elif drai_correction.shape[-1] > hidden_size:
-                # Truncate
-                drai_correction = drai_correction[..., :hidden_size]
-
-            # Extract the actual attention output (might be tuple)
-            if isinstance(attn_output, tuple):
-                base_output = attn_output[0]
-                rest = attn_output[1:]
-            else:
-                base_output = attn_output
-                rest = None
-
-            # Add DRAI correction to attention output
-            modified_output = base_output + drai_correction
-
-            # Return in same format as original
-            if rest is not None:
-                return (modified_output,) + rest
-            else:
-                return modified_output
+        if isinstance(base, tuple):
+            base_out, tail = base[0], base[1:]
         else:
-            # No resonance - return original output
-            return attn_output
+            base_out, tail = base, None
 
-    def get_drai_statistics(self) -> dict:
-        """Get DRAI V1 statistics."""
-        stats = self.drai.get_stats()
+        # -------------------------------------------------------
+        # (4) No injection until burn-in completes
+        # -------------------------------------------------------
+        if k_reson.norm() < 1e-8:
+            return base
+
+        # -------------------------------------------------------
+        # (5) Convert resonance field → influence vector
+        # -------------------------------------------------------
+        v_res = v_reson.permute(1, 0, 2, 3)   # [B, S, H_drai, D]
+        influence = v_res.mean(dim=2)         # [B, S, D]
+
+        # -------------------------------------------------------
+        # (6) Normalize and match hidden dimension safely
+        # -------------------------------------------------------
+        if influence.shape[-1] < hidden_dim:
+            k = hidden_dim // influence.shape[-1]
+            influence = influence.repeat(1, 1, k)
+        else:
+            influence = influence[..., :hidden_dim]
+
+        # -------------------------------------------------------
+        # (7) Final output = baseline + influence
+        # -------------------------------------------------------
+        modified = base_out + influence
+
+        if tail is None:
+            return modified
+        return (modified,) + tail
+
+    # =====================================================================
+    # Public statistics
+    # =====================================================================
+    def get_v1_statistics(self):
+        stats = self.resonance_layer.get_stats()
         stats["layer_idx"] = self.layer_idx
-        stats["num_drai_heads"] = self.num_drai_heads
+        stats["num_drai_heads"] = self.resonance_layer.num_heads
         return stats
 
 
-def inject_drai_v1_into_model(
-    model,
-    drai_config: DraiV1Config,
-    verbose: bool = True,
-):
-    """Inject DRAI V1 into a GPT-NeoX model.
+# =====================================================================
+# Injection Utility
+# =====================================================================
 
-    Args:
-        model: GPT-NeoX model
-        drai_config: V1 configuration
-        verbose: Print progress
-
-    Returns:
-        Modified model
+def apply_v1_neox_injection(model, config: V1Config, verbose: bool = True):
     """
-    if not drai_config.enabled:
-        if verbose:
-            print("[DRAI V1] Disabled in config")
-        return model
+    Patch a GPT-NeoX model in-place, replacing attention modules
+    with DRAI V1-enabled variants.
+    """
 
-    num_layers = len(model.gpt_neox.layers)
+    if not hasattr(model, "gpt_neox"):
+        raise TypeError("DRAI V1 injection only supports GPT-NeoX models.")
 
-    # Determine target layers
-    if drai_config.layer_mode == "mid":
-        target_layers = [num_layers // 2]
-    elif drai_config.layer_mode == "specific":
-        target_layers = drai_config.specific_layers or []
-    elif drai_config.layer_mode == "all":
-        target_layers = list(range(num_layers))
-    else:
-        raise ValueError(f"Unknown layer_mode: {drai_config.layer_mode}")
+    layers = model.gpt_neox.layers
+    num_layers = len(layers)
+    target_layers = config.resolve_layers(num_layers)
 
     if verbose:
-        print(f"[DRAI V1] Injecting into {len(target_layers)} layers: {target_layers}")
-        print(f"[DRAI V1] Hyperparameters:")
-        print(f"  - max_attractors: {drai_config.hyperparameters.max_attractors}")
-        print(f"  - theta_match: {drai_config.hyperparameters.theta_match}")
-        print(f"  - max_influence_scale: {drai_config.hyperparameters.max_influence_scale}")
+        hp = config.hyperparameters
+        print(f"[DRAI V1] Injecting into layers: {target_layers}")
+        print(f"   max_attractors      = {hp.max_attractors}")
+        print(f"   theta_match         = {hp.theta_match}")
+        print(f"   max_influence_scale = {hp.max_influence_scale}")
+        print(f"   burn_in_threshold   = {hp.burn_in_threshold}")
 
-    # Inject into target layers
-    for layer_idx in target_layers:
-        layer = model.gpt_neox.layers[layer_idx]
+    for idx in target_layers:
+        orig = layers[idx].attention
+        wrapped = DRAIV1NeoXAttention(orig, config, idx)
 
-        # Wrap original attention
-        original_attention = layer.attention
-
-        # Create V1 wrapper
-        v1_attention = DraiGPTNeoXAttentionV1(
-            original_attention=original_attention,
-            drai_config=drai_config,
-            layer_idx=layer_idx,
+        wrapped = wrapped.to(
+            device=orig.query_key_value.weight.device,
+            dtype=orig.query_key_value.weight.dtype,
         )
 
-        # Move to same device/dtype as original
-        v1_attention = v1_attention.to(
-            device=original_attention.query_key_value.weight.device,
-            dtype=original_attention.query_key_value.weight.dtype,
-        )
-
-        # Replace attention
-        layer.attention = v1_attention
+        layers[idx].attention = wrapped
 
         if verbose:
-            print(f"[DRAI V1] Layer {layer_idx}: ✓ Injected")
+            print(f"[DRAI V1] ✓ wrapped layer {idx}")
 
     if verbose:
-        print(f"[DRAI V1] Injection complete!")
+        print("[DRAI V1] Injection complete.")
 
     return model

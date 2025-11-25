@@ -1,58 +1,56 @@
 """
-DRAI (Dynamic Resonance AI) Module
+DRAI (Dynamic Resonance AI) — V1 Production API
+-----------------------------------------------
 
-This module implements the resonance cortex - a memory layer that forms
-stable attractors from recurring latent patterns and injects them back
-into transformer attention as synthetic K/V pairs.
+Stable, training-free dynamic resonance memory for transformer models.
 
-Usage:
-    >>> from drai import apply_drai
-    >>> model = apply_drai("EleutherAI/pythia-70m")
-
-For more control:
-    >>> from drai import apply_drai, DraiConfig
-    >>> config = DraiConfig(num_drai_heads=2, max_attractors=64)
-    >>> model = apply_drai("EleutherAI/pythia-70m", config=config)
+This module exposes the public V1 API:
+    • apply_v1()                     – patch a model with DRAI V1
+    • get_v1_stats()                 – inspect attractor state
+    • V1Config / V1Hyperparameters
+    • Presets: get_v1_conservative(), get_v1_standard()
+    • DRAIV1ResonanceLayer           – core attractor engine
+    • DRAIV1NeoXAttention            – GPT-NeoX attention wrapper
+    • apply_v1_neox_injection        – NeoX injection utility
 """
 
-# Core components
-from .resonance_layer import DraiResonanceLayer
-from .resonance_layer_v1 import DraiResonanceLayerV1
-from .config import (
-    DraiConfig,
-    get_full_drai_config,
-    DraiV1Config,
-    DraiV1Hyperparameters,
-    get_v1_conservative_config,
-    get_v1_standard_config,
+# Core V1 attractor engine
+from .resonance_layer_v1 import DRAIV1ResonanceLayer
+
+# GPT-NeoX integration components
+from .neox_integration_v1 import (
+    DRAIV1NeoXAttention,
+    apply_v1_neox_injection,
 )
 
-# High-level API
-from .apply import apply_drai, apply_drai_to_model, get_drai_stats
-from .apply_v1 import apply_drai_v1, get_drai_v1_stats
+# Configuration system
+from .config import (
+    V1Config,
+    V1Hyperparameters,
+    get_v1_conservative,
+    get_v1_standard,
+)
 
-# Version
-__version__ = "0.1.0"
+# High-level application API
+from .apply_v1 import apply_v1, get_v1_stats
+
+__version__ = "1.1.0"
+__author__ = "Halcyon AI Research"
 
 __all__ = [
-    # High-level API (recommended for end users)
-    "apply_drai",
-    "apply_drai_to_model",
-    "get_drai_stats",
+    # High-level API
+    "apply_v1",
+    "get_v1_stats",
 
-    # V1 API (production-ready for small models)
-    "apply_drai_v1",
-    "get_drai_v1_stats",
+    # Configuration system
+    "V1Config",
+    "V1Hyperparameters",
+    "get_v1_conservative",
+    "get_v1_standard",
 
-    # Configuration
-    "DraiConfig",
-    "get_full_drai_config",
-    "DraiV1Config",
-    "DraiV1Hyperparameters",
-    "get_v1_conservative_config",
-    "get_v1_standard_config",
-
-    # Low-level components (for advanced users)
-    "DraiResonanceLayer",
-    "DraiResonanceLayerV1",
+    # Core engine + integrations
+    "DRAIV1ResonanceLayer",
+    "DRAIV1NeoXAttention",
+    "apply_v1_neox_injection",
 ]
+
